@@ -51,10 +51,9 @@ const onlineConsultBtns = document.querySelectorAll('.online-consult');
 onlineConsultBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
         e.preventDefault();
-        // 合从客服代码集成后，这里会打开客服对话框
-        // 目前使用示例提示
-        if (typeof chatke !== 'undefined' && chatke.open) {
-            chatke.open();
+        // 调用合从客服
+        if (typeof _AIHECONG !== 'undefined') {
+            _AIHECONG('showChatPanel');
         } else {
             alert('客服功能正在配置中，请联系电话：400-873-6036');
         }
